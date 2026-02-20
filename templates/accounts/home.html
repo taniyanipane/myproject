@@ -1,0 +1,11 @@
+{% extends 'accounts/base.html' %}
+
+{% block title %}Home - Django Auth{% endblock %}
+
+{% block content %}
+<div class="container home-container">
+    <h1>Welcome, {{ user.username }}!</h1>
+    <p>You have successfully logged in to your account.</p>
+    <a href="{% url 'logout' %}" class="logout-btn">Logout</a>
+</div>
+{% endblock %}

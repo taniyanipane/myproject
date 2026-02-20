@@ -1,0 +1,324 @@
+{% extends 'accounts/base.html' %}
+
+{% block title %}Login - Django Auth{% endblock %}
+
+{% block extra_css %}
+<style>
+    .login-wrapper {
+        display: flex;
+        width: 100%;
+        max-width: 900px;
+        min-height: 550px;
+        background: white;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+        animation: slideUp 0.6s ease-out;
+    }
+    
+    .login-image {
+        flex: 1;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 40px;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .login-image::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: 
+            radial-gradient(circle at 30% 70%, rgba(255,255,255,0.2) 0%, transparent 50%),
+            radial-gradient(circle at 70% 30%, rgba(255,255,255,0.15) 0%, transparent 50%);
+    }
+    
+    .login-image-content {
+        position: relative;
+        z-index: 1;
+        text-align: center;
+        color: white;
+    }
+    
+    .login-image-icon {
+        font-size: 80px;
+        margin-bottom: 20px;
+        animation: bounce 2s ease-in-out infinite;
+    }
+    
+    .login-image h2 {
+        font-size: 28px;
+        font-weight: 700;
+        margin-bottom: 10px;
+    }
+    
+    .login-image p {
+        font-size: 14px;
+        opacity: 0.9;
+        max-width: 250px;
+    }
+    
+    .login-form-section {
+        flex: 1;
+        padding: 50px 40px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+    
+    .login-header {
+        text-align: center;
+        margin-bottom: 35px;
+    }
+    
+    .login-header h1 {
+        color: #b7b7ce;
+        font-size: 28px;
+        font-weight: 700;
+        margin-bottom: 8px;
+    }
+    
+    .login-header p {
+        color: #6b7280;
+        font-size: 14px;
+    }
+    
+    .form-group {
+        position: relative;
+        margin-bottom: 25px;
+    }
+    
+    .form-group input {
+        width: 100%;
+        padding: 16px 16px 16px 45px;
+        border: 2px solid #e5e7eb;
+        border-radius: 10px;
+        font-size: 15px;
+        transition: all 0.3s ease;
+        background: #f9fafb;
+    }
+    
+    .form-group input:focus {
+        outline: none;
+        border-color: #667eea;
+        background: white;
+        box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+    }
+    
+    .form-group label {
+        position: absolute;
+        left: 45px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #9ca3af;
+        font-size: 15px;
+        pointer-events: none;
+        transition: all 0.3s ease;
+        background: transparent;
+        padding: 0 5px;
+    }
+    
+    .form-group input:focus ~ label,
+    .form-group input:not(:placeholder-shown) ~ label {
+        top: 0;
+        font-size: 12px;
+        color: #667eea;
+        background: white;
+    }
+    
+    .form-group .input-icon {
+        position: absolute;
+        left: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #9ca3af;
+        font-size: 18px;
+        transition: color 0.3s;
+    }
+    
+    .form-group input:focus ~ .input-icon {
+        color: #626ea4;
+    }
+    
+    .btn {
+        width: 100%;
+        padding: 16px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        margin-top: 10px;
+    }
+    
+    .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+    }
+    
+    .forgot-password {
+        text-align: right;
+        margin-top: 15px;
+    }
+    
+    .forgot-password a {
+        color: #667eea;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 500;
+    }
+    
+    .forgot-password a:hover {
+        text-decoration: underline;
+    }
+    
+    .divider {
+        display: flex;
+        align-items: center;
+        margin: 25px 0;
+    }
+    
+    .divider::before,
+    .divider::after {
+        content: '';
+        flex: 1;
+        height: 1px;
+        background: #e5e7eb;
+    }
+    
+    .divider span {
+        padding: 0 15px;
+        color: #9ca3af;
+        font-size: 13px;
+    }
+    
+    .signup-link {
+        text-align: center;
+        color: #6b7280;
+        font-size: 14px;
+    }
+    
+    .signup-link a {
+        color: #667eea;
+        text-decoration: none;
+        font-weight: 600;
+    }
+    
+    .signup-link a:hover {
+        text-decoration: underline;
+    }
+    
+    .messages {
+        list-style: none;
+        padding: 0;
+        margin-bottom: 20px;
+    }
+    
+    .messages li {
+        padding: 12px 16px;
+        border-radius: 8px;
+        margin-bottom: 10px;
+        text-align: center;
+        font-size: 14px;
+        font-weight: 500;
+    }
+    
+    .messages .success {
+        background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+        color: #065f46;
+    }
+    
+    .messages .error {
+        background: linear-gradient(135deg, #fee2e2, #fecaca);
+        color: #991b1b;
+    }
+    
+    @media (max-width: 768px) {
+        .login-wrapper {
+            flex-direction: column;
+            max-width: 400px;
+        }
+        
+        .login-image {
+            padding: 30px;
+        }
+        
+        .login-image-icon {
+            font-size: 50px;
+        }
+        
+        .login-image h2 {
+            font-size: 22px;
+        }
+        
+        .login-form-section {
+            padding: 35px 25px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="login-wrapper">
+    <div class="login-image">
+        <div class="login-image-content">
+            <div class="login-image-icon">🔐</div>
+            <h2>Welcome Back</h2>
+            <p>Sign in to access your account and manage your tasks efficiently</p>
+        </div>
+    </div>
+    
+    <div class="login-form-section">
+        <div class="login-header">
+            <h1>Sign In</h1>
+            <p>Enter your credentials to continue</p>
+        </div>
+        
+        {% if messages %}
+            <ul class="messages">
+                {% for message in messages %}
+                    <li class="{{ message.tags }}">{{ message }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+        
+        <form method="post">
+            {% csrf_token %}
+            
+            <div class="form-group">
+                <input type="text" name="username" id="id_username" placeholder=" " required>
+                <span class="input-icon">👤</span>
+                <label for="id_username">Username</label>
+            </div>
+            
+            <div class="form-group">
+                <input type="password" name="password" id="id_password" placeholder=" " required>
+                <span class="input-icon">🔒</span>
+                <label for="id_password">Password</label>
+            </div>
+            
+            <button type="submit" class="btn">Sign In</button>
+            
+            <div class="forgot-password">
+                <a href="{% url 'password_reset' %}">Forgot Password?</a>
+            </div>
+        </form>
+        
+        <div class="divider"><span>OR</span></div>
+        
+        <div class="signup-link">
+            Don't have an account? <a href="{% url 'signup' %}">Create one</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
